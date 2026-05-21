@@ -1,7 +1,7 @@
 <?php
 session_start();
-$erros = $_SESSION['erros'] ?? [];
-$dados = $_SESSION['dados'] ?? [];
+$erros = isset($_SESSION['erros']) ? $_SESSION['erros'] : [];
+$dados = isset($_SESSION['dados']) ? $_SESSION['dados'] : [];
 session_destroy();
 ?>
 <!DOCTYPE html>
@@ -134,36 +134,36 @@ session_destroy();
         <form action="processar.php" method="POST" novalidate>
             <div class="campo">
                 <label for="nome">Nome completo <span class="obrigatorio">*</span></label>
-                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" value="<?= htmlspecialchars($dados['nome'] ?? '') ?>" required>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" value="<?= htmlspecialchars(isset($dados['nome']) ? $dados['nome'] : '') ?>" required>
             </div>
 
             <div class="campo">
                 <label for="email">E-mail <span class="obrigatorio">*</span></label>
-                <input type="email" id="email" name="email" placeholder="seu@email.com" value="<?= htmlspecialchars($dados['email'] ?? '') ?>" required>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" value="<?= htmlspecialchars(isset($dados['email']) ? $dados['email'] : '') ?>" required>
             </div>
 
             <div class="campo">
                 <label for="idade">Idade <span class="obrigatorio">*</span></label>
-                <input type="number" id="idade" name="idade" placeholder="Sua idade" min="0" max="150" value="<?= htmlspecialchars($dados['idade'] ?? '') ?>" required>
+                <input type="number" id="idade" name="idade" placeholder="Sua idade" min="0" max="150" value="<?= htmlspecialchars(isset($dados['idade']) ? $dados['idade'] : '') ?>" required>
             </div>
 
             <div class="campo">
                 <label for="cidade">Cidade <span class="obrigatorio">*</span></label>
-                <input type="text" id="cidade" name="cidade" placeholder="Sua cidade" value="<?= htmlspecialchars($dados['cidade'] ?? '') ?>" required>
+                <input type="text" id="cidade" name="cidade" placeholder="Sua cidade" value="<?= htmlspecialchars(isset($dados['cidade']) ? $dados['cidade'] : '') ?>" required>
             </div>
 
             <div class="campo">
                 <label>Sexo <span class="obrigatorio">*</span></label>
                 <div class="radio-group">
-                    <label><input type="radio" name="sexo" value="Masculino" <?= (($dados['sexo'] ?? '') === 'Masculino') ? 'checked' : '' ?> required> Masculino</label>
-                    <label><input type="radio" name="sexo" value="Feminino" <?= (($dados['sexo'] ?? '') === 'Feminino') ? 'checked' : '' ?> required> Feminino</label>
-                    <label><input type="radio" name="sexo" value="Outro" <?= (($dados['sexo'] ?? '') === 'Outro') ? 'checked' : '' ?> required> Outro</label>
+                    <label><input type="radio" name="sexo" value="Masculino" <?= ((isset($dados['sexo']) ? $dados['sexo'] : '') === 'Masculino') ? 'checked' : '' ?> required> Masculino</label>
+                    <label><input type="radio" name="sexo" value="Feminino" <?= ((isset($dados['sexo']) ? $dados['sexo'] : '') === 'Feminino') ? 'checked' : '' ?> required> Feminino</label>
+                    <label><input type="radio" name="sexo" value="Outro" <?= ((isset($dados['sexo']) ? $dados['sexo'] : '') === 'Outro') ? 'checked' : '' ?> required> Outro</label>
                 </div>
             </div>
 
             <div class="campo">
                 <label for="observacoes">Observações</label>
-                <textarea id="observacoes" name="observacoes" placeholder="Alguma observação?"><?= htmlspecialchars($dados['observacoes'] ?? '') ?></textarea>
+                <textarea id="observacoes" name="observacoes" placeholder="Alguma observação?"><?= htmlspecialchars(isset($dados['observacoes']) ? $dados['observacoes'] : '') ?></textarea>
             </div>
 
             <button type="submit">Enviar Cadastro</button>

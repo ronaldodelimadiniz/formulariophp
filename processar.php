@@ -6,12 +6,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-$nome = trim($_POST['nome'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$idade = trim($_POST['idade'] ?? '');
-$cidade = trim($_POST['cidade'] ?? '');
-$sexo = trim($_POST['sexo'] ?? '');
-$observacoes = trim($_POST['observacoes'] ?? '');
+$nome = trim(isset($_POST['nome']) ? $_POST['nome'] : '');
+$email = trim(isset($_POST['email']) ? $_POST['email'] : '');
+$idade = trim(isset($_POST['idade']) ? $_POST['idade'] : '');
+$cidade = trim(isset($_POST['cidade']) ? $_POST['cidade'] : '');
+$sexo = trim(isset($_POST['sexo']) ? $_POST['sexo'] : '');
+$observacoes = trim(isset($_POST['observacoes']) ? $_POST['observacoes'] : '');
 
 $erros = [];
 
