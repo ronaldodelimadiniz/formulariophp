@@ -27,8 +27,8 @@ if ($email === '') {
 
 if ($idade === '') {
     $erros[] = 'O campo Idade é obrigatório.';
-} elseif (!is_numeric($idade)) {
-    $erros[] = 'O campo Idade deve conter apenas números.';
+} elseif (!is_numeric($idade) || $idade != (int)$idade) {
+    $erros[] = 'O campo Idade deve conter apenas números inteiros.';
 } elseif ($idade < 0 || $idade > 150) {
     $erros[] = 'Informe uma idade entre 0 e 150.';
 }

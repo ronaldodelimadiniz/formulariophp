@@ -144,7 +144,7 @@ session_destroy();
 
             <div class="campo">
                 <label for="idade">Idade <span class="obrigatorio">*</span></label>
-                <input type="number" id="idade" name="idade" placeholder="Sua idade" min="0" max="150" value="<?= htmlspecialchars(isset($dados['idade']) ? $dados['idade'] : '') ?>" required>
+                <input type="number" id="idade" name="idade" placeholder="Sua idade" min="0" max="150" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" oninput="this.value = this.value.replace(/[^0-9]/g, '')" value="<?= htmlspecialchars(isset($dados['idade']) ? $dados['idade'] : '') ?>" required>
             </div>
 
             <div class="campo">
